@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from .desk import ROUTES, catalog, perform
 from .exercises import bench, demo, fuzz
+from .gsb import run_gsb
 from .httpdesk import Server, decode
 from .store import TrayStore
 
@@ -20,6 +21,9 @@ def parser():
     operation.add_argument('--input',default='-',help='file with request, or stdin')
     actions.add_parser('routes',help='list the accepted actions')
     actions.add_parser('demo',help='run commission and handoff')
+    gsb=actions.add_parser('gsb',help='run the GSB shift acceptance walkthrough')
+    gsb.add_argument('--reset',action='store_true',
+                     help='clear the gsb-* tray journals in the yard before running')
     metric=actions.add_parser('bench',help='measure the profile calculation')
     metric.add_argument('--width',type=int,default=31)
     metric.add_argument('--count',type=int,default=12)
@@ -46,6 +50,13 @@ def execute(args):
         return perform(store,args.token,decode(payload))
     if args.command=='demo':
         return demo(store)
+    if args.command=='gsb':
+        if args.reset:
+            for tray in store.entries():
+                if tray.startswith('gsb-'):
+                    (store.root/f'{tray}.json').unlink(missing_ok=True)
+                    (store.root/f'{tray}.lock').unlink(missing_ok=True)
+        return run_gsb(store)
     with Server((args.host,args.port),store) as server:
         print(json.dumps({'status':'ready','port':server.server_port}),flush=True)
         try:

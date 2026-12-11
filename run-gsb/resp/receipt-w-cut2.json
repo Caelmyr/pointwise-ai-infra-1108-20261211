@@ -1,0 +1,16 @@
+{
+  "before": 6,
+  "cell": [
+    1,
+    1
+  ],
+  "certificate": "0ea6bc291c9de042711756ed1a8ee59eac26aacb3d2e8234e5968f4e3ebd690f",
+  "datum": "absolute-elevation",
+  "method": "cut",
+  "nominal": 2,
+  "operator": "tech-mill",
+  "order": "GSB-W-CUT2",
+  "readback": 2,
+  "removal": 4,
+  "revision": 1
+}

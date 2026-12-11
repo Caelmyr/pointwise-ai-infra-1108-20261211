@@ -31,7 +31,15 @@ def idle(book):
 
 
 def target_height(instruction, original):
-    return original - instruction.destination
+    """Absolute controller target for the fitted state.
+
+    ``Instruction.destination`` is the absolute elevation the tool must
+    reach (the approved target datum), never a removal amount.  The material
+    removed from the certified original surface is ``original -
+    destination`` and is checked against ``max_removal`` by
+    ``Instruction.check_range`` at issue and by ``physical_bounds`` here.
+    """
+    return instruction.destination
 
 
 def physical_bounds(instruction, original, result, floor):

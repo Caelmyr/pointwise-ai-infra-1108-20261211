@@ -24,16 +24,41 @@ class TestPermit(Workbench):
             self.issue(threshold=8)
         self.assertEqual(self.op('permit-read',permit='run')['threshold'],5)
 
-    def test_changed_fixture_disqualifies_issued_permit_before_start(self):
+    def test_fixture_drift_is_rechecked_against_the_ticket_conditions_at_start(self):
+        # Ticket issued against the untouched 3x3 surface (cup depth 5, cap 5).
         self.issue()
         self.order()
         self.op('fixture-apply',order='tool',operator='fitter')
+        # The cut lowers the cup residual to 2; the frozen cap 5 still holds,
+        # so the original ticket number remains startable on field readback.
         ready=self.op('permit-ready',permit='run',station='wash')
+        self.assertTrue(ready['ready'])
+        self.assertEqual(ready['blockers'],[])
+        self.assertTrue(ready['revision_changed'])
+        self.assertEqual(ready['start_check']['reading']['depth'],2)
+        ticket=self.op('permit-start',permit='run',station='wash',operator='hands')
+        self.assertEqual(ticket['status'],'running')
+        self.assertEqual(ticket['start_basis']['revision'],1)
+        self.assertEqual(ticket['start_basis']['reading']['depth'],2)
+        self.assertEqual(self.op('permit-capacity',station='wash')['permits']['in_progress'],1)
+
+    def test_drift_that_violates_the_frozen_limit_blocks_the_original_ticket(self):
+        # Open insert gives cup depth 2 and lets a cap-2 ticket issue;
+        # closing the gate restores depth 5, which breaks the cap.
+        self.order(method='insert',destination=3)
+        self.op('fixture-apply',order='tool',operator='fitter')
+        self.op('fixture-gate',movement='open',order='tool',operator='fitter',position='open')
+        self.issue(label='strict',threshold=2)
+        self.op('fixture-gate',movement='close',order='tool',operator='fitter',position='closed')
+        ready=self.op('permit-ready',permit='strict',station='wash')
         self.assertFalse(ready['ready'])
-        self.assertEqual(ready['blockers'],['fixture-changed'])
-        self.assertEqual(self.op('permit-capacity',station='wash')['permits']['expired'],1)
-        with self.assertRaisesRegex(Refusal,'changed after'):
-            self.op('permit-start',permit='run',station='wash',operator='hands')
+        self.assertEqual(ready['blockers'],['condition-standing-liquid'])
+        self.assertEqual(ready['start_check']['reading']['depth'],5)
+        with self.assertRaisesRegex(Refusal,'cannot start on the current field readback'):
+            self.op('permit-start',permit='strict',station='wash',operator='hands')
+        ticket=self.op('permit-read',permit='strict')
+        self.assertEqual((ticket['status'],ticket['began']),('issued',None))
+        self.assertNotIn('start_basis',ticket)
 
     def test_open_insert_can_drain_but_forbids_both_night_and_soak(self):
         self.order(method='insert')

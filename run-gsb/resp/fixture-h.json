@@ -1,0 +1,11 @@
+{
+  "tray": "gsb-handover",
+  "revision": 4,
+  "cuts": {},
+  "insert": {
+    "address": "1,3",
+    "height": 2,
+    "order": "GSB-H-PLUG",
+    "position": "open"
+  }
+}

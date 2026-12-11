@@ -27,13 +27,17 @@ def from_outlets(heights, outlets):
     return levels
 
 
-def calculate_parts(heights, outlets, fragments):
-    levels = {}
-    for fragment in fragments:
-        tile = {point:heights[point] for point in fragment if point in heights}
-        for point, ceiling in from_outlets(tile,outlets).items():
-            levels[point] = min(levels.get(point,ceiling),ceiling)
-    return levels
+def calculate_parts(heights, outlets, fragments=()):
+    """Minimax levels over the whole merged material surface.
+
+    Scan fragments are measurement chunks (different cuts of the same
+    physical tray), not physical partitions: water may cross a fragment
+    boundary wherever two solid cells adjoin.  Routing inside each fragment
+    and combining the results used to make the report depend on the scanner
+    cut; the fragment arguments are therefore accepted for compatibility
+    but never restrict the flow graph.
+    """
+    return from_outlets(heights, outlets)
 
 
 def readings(heights, levels, witnesses):

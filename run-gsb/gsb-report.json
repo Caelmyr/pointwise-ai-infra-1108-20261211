@@ -1,0 +1,320 @@
+{
+  "scenario": "gsb-solo-1108-shift",
+  "yard": "yard-gsb",
+  "ok": true,
+  "fault1_cut_invariance": {
+    "variants": [
+      {
+        "tray": "gsb-cut-whole",
+        "cut": "whole-tile",
+        "scans": 1,
+        "datum": "c19aef6b067b40f0d78507f0252129d905705b8c853bfa7b0250ca79b973c333",
+        "surface": "377b81b5c30b5744cc4772ae44b518170cfbc4bc0ee2718a006761cd30bcef78",
+        "well": {
+          "cell": [
+            1,
+            2
+          ],
+          "height": 1,
+          "waterline": 5,
+          "depth": 4,
+          "condition": "connected"
+        },
+        "threshold4_ticket": "CUT4-gsb-cut-whole",
+        "threshold4_decision": "issued",
+        "well_sources": {
+          "WHOLE-1": 1
+        }
+      },
+      {
+        "tray": "gsb-cut-strips",
+        "cut": "row-strips-reversed-order",
+        "scans": 3,
+        "datum": "c19aef6b067b40f0d78507f0252129d905705b8c853bfa7b0250ca79b973c333",
+        "surface": "377b81b5c30b5744cc4772ae44b518170cfbc4bc0ee2718a006761cd30bcef78",
+        "well": {
+          "cell": [
+            1,
+            2
+          ],
+          "height": 1,
+          "waterline": 5,
+          "depth": 4,
+          "condition": "connected"
+        },
+        "threshold4_ticket": "CUT4-gsb-cut-strips",
+        "threshold4_decision": "issued",
+        "well_sources": {
+          "ROW-1": 1
+        }
+      },
+      {
+        "tray": "gsb-cut-copy",
+        "cut": "west-east-plus-equal-copies",
+        "scans": 4,
+        "datum": "c19aef6b067b40f0d78507f0252129d905705b8c853bfa7b0250ca79b973c333",
+        "surface": "377b81b5c30b5744cc4772ae44b518170cfbc4bc0ee2718a006761cd30bcef78",
+        "well": {
+          "cell": [
+            1,
+            2
+          ],
+          "height": 1,
+          "waterline": 5,
+          "depth": 4,
+          "condition": "connected"
+        },
+        "threshold4_ticket": "CUT4-gsb-cut-copy",
+        "threshold4_decision": "issued",
+        "well_sources": {
+          "DUP-MID": 1,
+          "WEST-3C": 1,
+          "WEST-3C-COPY": 1
+        }
+      }
+    ],
+    "consistent": true,
+    "rule": "merged minimax waterline = min over outlets of path maximum; scan cut, arrival order and equal duplicates do not change it"
+  },
+  "fault1_prescribed_split": {
+    "seal": {
+      "seal": "GSB-W-SEAL",
+      "cells": 15,
+      "datum": "c19aef6b067b40f0d78507f0252129d905705b8c853bfa7b0250ca79b973c333"
+    },
+    "reference_well": {
+      "cell": [
+        1,
+        2
+      ],
+      "height": 1,
+      "waterline": 5,
+      "depth": 4,
+      "condition": "connected"
+    },
+    "threshold4_ticket": "GSB-CUT-4",
+    "threshold4_decision": "issued"
+  },
+  "delivery_strategy": {
+    "choice": "west permanent slot [1,1] to absolute elevation 2",
+    "reference_report": "GSB-W-REF",
+    "order": "GSB-W-CUT2",
+    "receipt": {
+      "nominal": 2,
+      "before": 6,
+      "readback": 2,
+      "removal": 4,
+      "datum": "absolute-elevation",
+      "revision": 1
+    },
+    "field_readback_at_1_1": 2,
+    "live_well": {
+      "cell": [
+        1,
+        2
+      ],
+      "height": 1,
+      "waterline": 2,
+      "depth": 1,
+      "condition": "connected"
+    },
+    "manned_drain": {
+      "permit": "GSB-MAIN-DRAIN",
+      "start_basis_depth": 1,
+      "observed": 1,
+      "delivery": "GSB-MAIN-D1",
+      "ack": "STAMP-MAIN-1",
+      "audit_matches": true
+    },
+    "mode_checks": {
+      "manned_drain": {
+        "threshold": 1,
+        "live_depth": 1,
+        "decision": "completed-and-signed",
+        "permit": "GSB-MAIN-DRAIN",
+        "delivery": "GSB-MAIN-D1"
+      },
+      "unmanned_overnight": {
+        "threshold": 1,
+        "live_depth": 1,
+        "decision": "issued",
+        "reason": null,
+        "deliverable": true,
+        "rule": "depth <= 1 and no reversible insert is fitted on this tray"
+      },
+      "immersion_soak": {
+        "threshold": 4,
+        "live_depth": 1,
+        "decision": "refused",
+        "reason": "insufficient-hold",
+        "deliverable": false,
+        "rule": "requires a closed insert AND depth >= 4; west strategy has no gate and the cut surface only holds residual 1"
+      }
+    }
+  },
+  "handover": {
+    "tray": "gsb-handover",
+    "plug_order": "GSB-H-PLUG",
+    "receipt": {
+      "nominal": 2,
+      "before": 5,
+      "readback": 2,
+      "removal": 3,
+      "datum": "absolute-elevation"
+    },
+    "open_state": {
+      "revision": 2,
+      "well": {
+        "cell": [
+          1,
+          2
+        ],
+        "height": 1,
+        "waterline": 2,
+        "depth": 1,
+        "condition": "connected"
+      },
+      "surface": "7bf9996d0bf66ea554815d0fd653a248b60416f1168c163b7db5dee267338e66"
+    },
+    "closed_state": {
+      "revision": 3,
+      "well": {
+        "cell": [
+          1,
+          2
+        ],
+        "height": 1,
+        "waterline": 5,
+        "depth": 4,
+        "condition": "connected"
+      },
+      "surface": "cbdd12892a7d76df44bc0733f6bd320e4b5f82f63a3276e73fff8dc47238d1b7"
+    },
+    "completed_while_open": {
+      "permit": "GSB-H-DONE",
+      "delivery": "GSB-H-D1",
+      "digest": "4ff63859fe532031605de592c550e8a23c86af3d7cc36d1f7697057bf26570fb",
+      "ack": "STAMP-H1",
+      "audit_start_depth": 1,
+      "unchanged_after_restart": true
+    },
+    "pending_tickets": {
+      "GSB-H-CAP1": {
+        "cap": 1,
+        "issue_basis": {
+          "revision": 2,
+          "surface": "7bf9996d0bf66ea554815d0fd653a248b60416f1168c163b7db5dee267338e66",
+          "depth": 1,
+          "threshold": 1
+        },
+        "start_time_field_evidence": {
+          "revision": 3,
+          "depth": 4,
+          "reason": "standing-liquid"
+        },
+        "start_allowed": false,
+        "refusal": "permit GSB-H-CAP1 cannot start on the current field readback: standing-liquid (measured depth 4, ticket limit 1)",
+        "final_status": "issued"
+      },
+      "GSB-H-CAP4": {
+        "cap": 4,
+        "issue_basis": {
+          "revision": 2,
+          "surface": "7bf9996d0bf66ea554815d0fd653a248b60416f1168c163b7db5dee267338e66",
+          "depth": 1,
+          "threshold": 4
+        },
+        "start_time_field_evidence": {
+          "revision": 3,
+          "depth": 4,
+          "surface": "cbdd12892a7d76df44bc0733f6bd320e4b5f82f63a3276e73fff8dc47238d1b7"
+        },
+        "start_allowed": true,
+        "operator": "op-zhao",
+        "start_basis": {
+          "revision": 3,
+          "issued_revision": 2,
+          "surface": "cbdd12892a7d76df44bc0733f6bd320e4b5f82f63a3276e73fff8dc47238d1b7",
+          "heights": {
+            "0,0": 9,
+            "0,1": 9,
+            "0,2": 9,
+            "0,3": 9,
+            "0,4": 9,
+            "1,0": 0,
+            "1,1": 6,
+            "1,2": 1,
+            "1,3": 5,
+            "1,4": 0,
+            "2,0": 9,
+            "2,1": 9,
+            "2,2": 9,
+            "2,3": 9,
+            "2,4": 9
+          },
+          "reading": {
+            "cell": [
+              1,
+              2
+            ],
+            "height": 1,
+            "waterline": 5,
+            "depth": 4,
+            "condition": "connected"
+          },
+          "mode": "drain",
+          "threshold": 4,
+          "reason": null
+        },
+        "observed": 4,
+        "reopen_revision": 4,
+        "delivery": "GSB-H-D2",
+        "digest": "12d843886193cf4e9a30d30c887fed3ae7b8348db85fbc91fd5f69914cd34686",
+        "ack": "STAMP-H2",
+        "restart_audit": {
+          "recomputed": {
+            "cell": [
+              1,
+              2
+            ],
+            "height": 1,
+            "waterline": 5,
+            "depth": 4,
+            "condition": "connected"
+          },
+          "archived": {
+            "height": 1,
+            "waterline": 5,
+            "depth": 4,
+            "condition": "connected"
+          },
+          "matches": true,
+          "surface": "cbdd12892a7d76df44bc0733f6bd320e4b5f82f63a3276e73fff8dc47238d1b7",
+          "revision": 3
+        }
+      }
+    },
+    "idempotency": {
+      "repeat_start_identical": true,
+      "repeat_finish_identical": true,
+      "repeat_ack_identical": true,
+      "duplicate_file_identical": true,
+      "wrong_operator_start_refused": true,
+      "different_ack_refused": true
+    },
+    "all_receipts_verified": true
+  },
+  "summary": {
+    "fault1_cut_invariant": true,
+    "fault2_absolute_target_readback": true,
+    "manned_drain_signed": true,
+    "modes_on_west_tray": {
+      "manned_drain": "completed-and-signed",
+      "unmanned_overnight": "issued",
+      "immersion_soak": "refused"
+    },
+    "handover_cap1_started": false,
+    "handover_cap4_started_and_signed": true,
+    "previous_receipt_preserved": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "delivery": "GSB-MAIN-D1",
+  "verified": true,
+  "acknowledged": true,
+  "revision": 1,
+  "surface": "94b27b7cf156de0a136a213ab0e1554ef39114723305112b584690cbce7584b7",
+  "historical_fixture": false,
+  "start_basis": {
+    "recomputed": {
+      "cell": [
+        1,
+        2
+      ],
+      "height": 1,
+      "waterline": 2,
+      "depth": 1,
+      "condition": "connected"
+    },
+    "archived": {
+      "height": 1,
+      "waterline": 2,
+      "depth": 1,
+      "condition": "connected"
+    },
+    "matches": true,
+    "surface": "94b27b7cf156de0a136a213ab0e1554ef39114723305112b584690cbce7584b7",
+    "revision": 1
+  }
+}

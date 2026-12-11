@@ -33,6 +33,7 @@ def apply(book,body):
     fitting['revision'] += 1
     receipt = {'order':order,'operator':operator,'method':instruction.method,'cell':list(instruction.cell),
                'nominal':instruction.destination,'before':original,'readback':fitted,
+               'removal':original-fitted,'datum':'absolute-elevation',
                'certificate':entry['certificate'],'revision':fitting['revision']}
     fitting['receipt'][order] = receipt
     return receipt

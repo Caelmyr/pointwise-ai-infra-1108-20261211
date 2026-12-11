@@ -1,23 +1,24 @@
 """Read back actual waterlines and archive reproducible profile certificates."""
-from ..survey.service import pieces
 from ..tray.service import plan_for
 from ..wire import Refusal, coordinate, decide, key, lookup, name, number, object_of, once
-from .flood import basins, calculate_parts, extent, readings
+from .flood import basins, extent, from_outlets, readings
 from .overlay import STATES, build_height, changed_points, stamp, surface
 
 
-def solve(heights, outlets, fragments):
-    return calculate_parts(heights,outlets,fragments)
+def solve(heights, outlets, fragments=None):
+    # The water graph is the merged physical grid; scan cuts do not split it.
+    return from_outlets(heights, outlets)
 
 
 def compute(book, state='live'):
     plan = plan_for(book)
     heights = surface(book,state)
     outlets = {key(cell) for cell in plan.outlets}
-    levels = solve(heights,outlets,pieces(book))
+    levels = solve(heights,outlets)
     wells = readings(heights,levels,plan.wells)
     return {'tray':book['tray'],'state':state,'surface':stamp(book,state,heights),
-            'wells':wells,'summary':extent(wells),'basin':basins(heights,levels)}
+            'heights':heights,'levels':levels,'wells':wells,'summary':extent(wells),
+            'basin':basins(heights,levels)}
 
 
 def profile(book, body):
@@ -75,7 +76,7 @@ def contour(book,body):
     minimum=number(body.get('minimum',0),'minimum depth',0,65535)
     heights=surface(book,state)
     outlets={key(cell) for cell in plan.outlets}
-    levels=solve(heights,outlets,pieces(book))
+    levels=solve(heights,outlets)
     points=[]
     for r in range(start[0],end[0]+1):
         for c in range(start[1],end[1]+1):

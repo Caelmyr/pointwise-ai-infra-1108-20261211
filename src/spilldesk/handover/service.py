@@ -1,7 +1,35 @@
 """Bind a completed permit to the receiver's shift and acknowledgement."""
 from ..permit.service import by_id, ledger as permits
-from ..wire import Refusal, imprint, items, lookup, name, number, object_of
+from ..hydraulic.flood import from_outlets
+from ..tray.service import plan_for
+from ..wire import Refusal, imprint, items, key, lookup, name, number, object_of
 from .manifest import Delivery, contents, document, tally
+
+
+def verify_start_basis(book, ticket):
+    """Re-solve the minimax waterline on the surface frozen at actual start."""
+    basis = ticket.get('start_basis')
+    if not basis:
+        return None
+    plan = plan_for(book)
+    point = key(plan.witness(ticket['well']))
+    heights = basis['heights']
+    if point not in heights:
+        raise Refusal('start basis is missing the witness surface')
+    levels = from_outlets(heights, {key(cell) for cell in plan.outlets})
+    level = levels.get(point)
+    height = heights[point]
+    depth = None if level is None else level-height
+    stored = basis.get('reading') or {}
+    recomputed = {'cell':list(plan.witness(ticket['well'])), 'height':height,
+                  'waterline':level, 'depth':depth,
+                  'condition':'connected' if level is not None else 'isolated'}
+    matches = (stored.get('height')==height and stored.get('waterline')==level
+               and stored.get('depth')==depth and stored.get('condition')==recomputed['condition'])
+    return {'recomputed':recomputed, 'archived':{k:stored.get(k) for k in
+                                                ('height','waterline','depth','condition')},
+            'matches':matches, 'surface':basis.get('surface'),
+            'revision':basis.get('revision')}
 
 
 def file_delivery(book,body):
@@ -79,8 +107,10 @@ def audit(book,body):
     trusted=rebuilt['document']==material and rebuilt['digest']==filed['digest']
     live_revision=book['fitting']['revision']
     historical=ticket['revision']!=live_revision
+    start_verification=verify_start_basis(book,ticket)
     return {'delivery':request.delivery,'verified':trusted,'acknowledged':filed['acknowledgement'] is not None,
-            'revision':ticket['revision'],'surface':ticket['surface'],'historical_fixture':historical}
+            'revision':ticket['revision'],'surface':ticket['surface'],'historical_fixture':historical,
+            'start_basis':start_verification}
 
 
 def shift_sheet(book,body):

@@ -1,0 +1,412 @@
+{
+  "routes": [
+    {
+      "action": "tray-register",
+      "title": "Register the tray and fixture blueprint",
+      "path": "/ops/tray-register",
+      "writes": true
+    },
+    {
+      "action": "tray-read",
+      "title": "Read the registered blueprint",
+      "path": "/ops/tray-read",
+      "writes": false
+    },
+    {
+      "action": "tray-marks",
+      "title": "List fixture marks in a row or column",
+      "path": "/ops/tray-marks",
+      "writes": false
+    },
+    {
+      "action": "tray-section",
+      "title": "Read the materials in one cross section",
+      "path": "/ops/tray-section",
+      "writes": false
+    },
+    {
+      "action": "well-read",
+      "title": "Read location of a witness well",
+      "path": "/ops/well-read",
+      "writes": false
+    },
+    {
+      "action": "scan-upload",
+      "title": "Append a portable scan tile",
+      "path": "/ops/scan-upload",
+      "writes": true
+    },
+    {
+      "action": "scan-coverage",
+      "title": "Read coverage and missing positions",
+      "path": "/ops/scan-coverage",
+      "writes": false
+    },
+    {
+      "action": "scan-trace",
+      "title": "Trace a measurement to its scan files",
+      "path": "/ops/scan-trace",
+      "writes": false
+    },
+    {
+      "action": "scan-seal",
+      "title": "Seal a complete tray survey",
+      "path": "/ops/scan-seal",
+      "writes": true
+    },
+    {
+      "action": "scan-read",
+      "title": "Read a scan tile and receipt",
+      "path": "/ops/scan-read",
+      "writes": false
+    },
+    {
+      "action": "profile",
+      "title": "Measure residual waterlines",
+      "path": "/ops/profile",
+      "writes": false
+    },
+    {
+      "action": "profile-certify",
+      "title": "Certify a profile for rework",
+      "path": "/ops/profile-certify",
+      "writes": true
+    },
+    {
+      "action": "profile-read",
+      "title": "Read an earlier profile certificate",
+      "path": "/ops/profile-read",
+      "writes": false
+    },
+    {
+      "action": "profile-trend",
+      "title": "Compare the profile with the current fixture",
+      "path": "/ops/profile-trend",
+      "writes": false
+    },
+    {
+      "action": "height-read",
+      "title": "Read measured or fitted height at one position",
+      "path": "/ops/height-read",
+      "writes": false
+    },
+    {
+      "action": "profile-changes",
+      "title": "Compare the physical heights in two states",
+      "path": "/ops/profile-changes",
+      "writes": false
+    },
+    {
+      "action": "order-issue",
+      "title": "File a rework instruction",
+      "path": "/ops/order-issue",
+      "writes": true
+    },
+    {
+      "action": "order-approve",
+      "title": "Approve an instruction as supervisor",
+      "path": "/ops/order-approve",
+      "writes": true
+    },
+    {
+      "action": "order-cancel",
+      "title": "Cancel an uninstalled order",
+      "path": "/ops/order-cancel",
+      "writes": true
+    },
+    {
+      "action": "order-read",
+      "title": "Read a rework instruction and approvals",
+      "path": "/ops/order-read",
+      "writes": false
+    },
+    {
+      "action": "order-ledger",
+      "title": "List instructions of a tray",
+      "path": "/ops/order-ledger",
+      "writes": false
+    },
+    {
+      "action": "order-clearance",
+      "title": "Read floor and stock margins",
+      "path": "/ops/order-clearance",
+      "writes": false
+    },
+    {
+      "action": "fixture-apply",
+      "title": "Fit an approved instruction at the controller",
+      "path": "/ops/fixture-apply",
+      "writes": true
+    },
+    {
+      "action": "fixture-gate",
+      "title": "Operate a fitted reversible insert",
+      "path": "/ops/fixture-gate",
+      "writes": true
+    },
+    {
+      "action": "fixture-read",
+      "title": "Inspect physical fixture state",
+      "path": "/ops/fixture-read",
+      "writes": false
+    },
+    {
+      "action": "fixture-receipt",
+      "title": "Read the fitted measurement from an order",
+      "path": "/ops/fixture-receipt",
+      "writes": false
+    },
+    {
+      "action": "fixture-log",
+      "title": "Read physical changes and movements",
+      "path": "/ops/fixture-log",
+      "writes": false
+    },
+    {
+      "action": "permit-issue",
+      "title": "Request a drainage or cleaning permit",
+      "path": "/ops/permit-issue",
+      "writes": true
+    },
+    {
+      "action": "permit-start",
+      "title": "Start a permitted operation",
+      "path": "/ops/permit-start",
+      "writes": true
+    },
+    {
+      "action": "permit-finish",
+      "title": "File observed depth at completion",
+      "path": "/ops/permit-finish",
+      "writes": true
+    },
+    {
+      "action": "permit-read",
+      "title": "Read a persisted permit",
+      "path": "/ops/permit-read",
+      "writes": false
+    },
+    {
+      "action": "permit-ledger",
+      "title": "List permits by station or mode",
+      "path": "/ops/permit-ledger",
+      "writes": false
+    },
+    {
+      "action": "handoff-file",
+      "title": "Send a completed operation to the receiver",
+      "path": "/ops/handoff-file",
+      "writes": true
+    },
+    {
+      "action": "handoff-ack",
+      "title": "Confirm receipt with document digest",
+      "path": "/ops/handoff-ack",
+      "writes": true
+    },
+    {
+      "action": "handoff-read",
+      "title": "Read the signed handoff document",
+      "path": "/ops/handoff-read",
+      "writes": false
+    },
+    {
+      "action": "handoff-ledger",
+      "title": "Review a shift handoff register",
+      "path": "/ops/handoff-ledger",
+      "writes": false
+    },
+    {
+      "action": "handoff-pending",
+      "title": "Review work awaiting delivery or receipt",
+      "path": "/ops/handoff-pending",
+      "writes": false
+    },
+    {
+      "action": "handoff-compare",
+      "title": "Compare two observations for the same well",
+      "path": "/ops/handoff-compare",
+      "writes": false
+    },
+    {
+      "action": "tray-tooling",
+      "title": "Show approved tooling intervals",
+      "path": "/ops/tray-tooling",
+      "writes": false
+    },
+    {
+      "action": "tray-controls",
+      "title": "List mechanical control points",
+      "path": "/ops/tray-controls",
+      "writes": false
+    },
+    {
+      "action": "scan-compare",
+      "title": "Compare overlapping tray surveys",
+      "path": "/ops/scan-compare",
+      "writes": false
+    },
+    {
+      "action": "scan-strip",
+      "title": "Read the state of positions in a physical row",
+      "path": "/ops/scan-strip",
+      "writes": false
+    },
+    {
+      "action": "scan-check",
+      "title": "Verify a sealed reference against original scans",
+      "path": "/ops/scan-check",
+      "writes": false
+    },
+    {
+      "action": "profile-contour",
+      "title": "Show measured residuals in an inspection window",
+      "path": "/ops/profile-contour",
+      "writes": false
+    },
+    {
+      "action": "profile-check",
+      "title": "Compare frozen and current witness readings",
+      "path": "/ops/profile-check",
+      "writes": false
+    },
+    {
+      "action": "order-stock",
+      "title": "Review approved stock for a reference",
+      "path": "/ops/order-stock",
+      "writes": false
+    },
+    {
+      "action": "order-compare",
+      "title": "Compare two worksheets",
+      "path": "/ops/order-compare",
+      "writes": false
+    },
+    {
+      "action": "order-queue",
+      "title": "List orders assigned to a technician",
+      "path": "/ops/order-queue",
+      "writes": false
+    },
+    {
+      "action": "order-check",
+      "title": "Check approval against the archived report",
+      "path": "/ops/order-check",
+      "writes": false
+    },
+    {
+      "action": "fixture-detach",
+      "title": "Withdraw a closed fitted insert",
+      "path": "/ops/fixture-detach",
+      "writes": true
+    },
+    {
+      "action": "fixture-detachments",
+      "title": "Read the closed-insert withdrawal log",
+      "path": "/ops/fixture-detachments",
+      "writes": false
+    },
+    {
+      "action": "fixture-occupancy",
+      "title": "Read tray operation occupancy",
+      "path": "/ops/fixture-occupancy",
+      "writes": false
+    },
+    {
+      "action": "permit-preview",
+      "title": "Check likely clearance without filing a permit",
+      "path": "/ops/permit-preview",
+      "writes": false
+    },
+    {
+      "action": "permit-ready",
+      "title": "Check whether an issued permit can start",
+      "path": "/ops/permit-ready",
+      "writes": false
+    },
+    {
+      "action": "permit-operator",
+      "title": "Read operations performed by a named technician",
+      "path": "/ops/permit-operator",
+      "writes": false
+    },
+    {
+      "action": "permit-margin",
+      "title": "Measure predicted and observed clearance against the permit",
+      "path": "/ops/permit-margin",
+      "writes": false
+    },
+    {
+      "action": "handoff-audit",
+      "title": "Verify the signed record from the completed operation",
+      "path": "/ops/handoff-audit",
+      "writes": false
+    },
+    {
+      "action": "handoff-shift",
+      "title": "Collect a shift handoff sheet",
+      "path": "/ops/handoff-shift",
+      "writes": false
+    },
+    {
+      "action": "handoff-well",
+      "title": "Read observed residuals for a witness well",
+      "path": "/ops/handoff-well",
+      "writes": false
+    },
+    {
+      "action": "handoff-receiving",
+      "title": "List work waiting for a receiver",
+      "path": "/ops/handoff-receiving",
+      "writes": false
+    },
+    {
+      "action": "scan-probes",
+      "title": "Read probe contributions",
+      "path": "/ops/scan-probes",
+      "writes": false
+    },
+    {
+      "action": "outlet-readback",
+      "title": "Inspect effective outlet heights",
+      "path": "/ops/outlet-readback",
+      "writes": false
+    },
+    {
+      "action": "order-supervisor",
+      "title": "Inspect issued supervisor approvals",
+      "path": "/ops/order-supervisor",
+      "writes": false
+    },
+    {
+      "action": "order-conflicts",
+      "title": "List orders competing for a tooling position",
+      "path": "/ops/order-conflicts",
+      "writes": false
+    },
+    {
+      "action": "fixture-maintenance",
+      "title": "Check access for fixture servicing",
+      "path": "/ops/fixture-maintenance",
+      "writes": false
+    },
+    {
+      "action": "permit-capacity",
+      "title": "Read current permit capacity for a shift",
+      "path": "/ops/permit-capacity",
+      "writes": false
+    },
+    {
+      "action": "handoff-reopen",
+      "title": "Verify a batch of archived delivery receipts",
+      "path": "/ops/handoff-reopen",
+      "writes": false
+    },
+    {
+      "action": "handoff-deviations",
+      "title": "List observation deviations in a shift",
+      "path": "/ops/handoff-deviations",
+      "writes": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "receipts": [
+    {
+      "delivery": "GSB-H-D2",
+      "digest": "12d843886193cf4e9a30d30c887fed3ae7b8348db85fbc91fd5f69914cd34686",
+      "verified": true,
+      "receiver": "recv-yu",
+      "status": "acknowledged"
+    },
+    {
+      "delivery": "GSB-H-D1",
+      "digest": "4ff63859fe532031605de592c550e8a23c86af3d7cc36d1f7697057bf26570fb",
+      "verified": true,
+      "receiver": "recv-yu",
+      "status": "acknowledged"
+    }
+  ],
+  "all_verified": true
+}

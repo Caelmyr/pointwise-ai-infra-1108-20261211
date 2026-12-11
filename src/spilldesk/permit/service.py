@@ -13,6 +13,32 @@ def evidence(book, application):
             'revision':fitting['revision'],'surface':live['surface'],**application.wire()}
 
 
+def field_check(book, ticket):
+    """Re-check a filed ticket's own approval conditions on the live assembly.
+
+    Authorization follows the post-assembly field readback, not the revision
+    number alone: a fixture move is accepted at start only when the current
+    surface still satisfies the threshold/mode/insert conditions frozen on
+    the ticket.  The complete effective surface and reading are returned so
+    the actual start basis can be archived and later re-audited.
+    """
+    live = compute(book)
+    reading = lookup(live['wells'],ticket['well'],'well')
+    fitting = book['fitting']
+    reason = evaluate(ticket['mode'],reading['depth'],ticket['threshold'],fitting['insert'])
+    return {'ok':reason is None,'reason':reason,'reading':reading,
+            'surface':live['surface'],'heights':live['heights'],
+            'revision':fitting['revision'],
+            'insert':dict(fitting['insert']) if fitting['insert'] is not None else None}
+
+
+def start_basis_of(check, ticket):
+    return {'revision':check['revision'],'issued_revision':ticket['revision'],
+            'surface':check['surface'],'heights':check['heights'],
+            'reading':check['reading'],'mode':ticket['mode'],
+            'threshold':ticket['threshold'],'reason':None}
+
+
 def issue(book,body):
     request = Application.parse(body)
     prior = book['permits'].get(request.permit)
@@ -46,11 +72,17 @@ def start(book,body):
         if ticket['began']['operator'] != operator:
             raise Refusal('permit is already assigned to a different operator')
         return {**ticket,'status':stage(ticket)}
-    if book['fitting']['revision'] != ticket['revision']:
-        raise Refusal('fixture changed after permit issue')
     if any(entry['began'] and not entry['completed'] for entry in book['permits'].values()):
         raise Refusal('another operation already occupies the tray')
+    check = field_check(book,ticket)
+    if not check['ok']:
+        reading = check['reading']
+        depth = None if reading['depth'] is None else reading['depth']
+        raise Refusal(
+            f"permit {ticket['permit']} cannot start on the current field readback: "
+            f"{check['reason']} (measured depth {depth}, ticket limit {ticket['threshold']})")
     ticket['began'] = {'operator':operator,'station':station}
+    ticket['start_basis'] = start_basis_of(check,ticket)
     return {**ticket,'status':stage(ticket)}
 
 
@@ -89,15 +121,21 @@ def readiness(book,body):
     owner(ticket,name(body['station'],'station'))
     stage_name=stage(ticket)
     blockers=[]
+    start_check=None
     if stage_name=='issued':
-        if ticket['revision']!=book['fitting']['revision']:
-            blockers.append('fixture-changed')
         if any(item['began'] and not item['completed'] for item in book['permits'].values()):
             blockers.append('fixture-occupied')
+        else:
+            check=field_check(book,ticket)
+            start_check={key:value for key,value in check.items() if key!='heights'}
+            if not check['ok']:
+                blockers.append(f"condition-{check['reason']}")
     else:
         blockers.append(stage_name)
     return {'permit':ticket['permit'],'ready':not blockers,'blockers':blockers,
-            'issued_revision':ticket['revision'],'live_revision':book['fitting']['revision']}
+            'issued_revision':ticket['revision'],'live_revision':book['fitting']['revision'],
+            'revision_changed':ticket['revision']!=book['fitting']['revision'],
+            'start_check':start_check}
 
 
 def operator_log(book,body):

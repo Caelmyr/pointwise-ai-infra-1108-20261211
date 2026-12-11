@@ -27,9 +27,20 @@ def document(tray, request, ticket):
         raise Refusal('receiver requires a completed operation')
     if completion['operator'] == request.receiver:
         raise Refusal('the operator cannot also receive this handoff')
+    # Issuance basis is what the ticket was filed against; start basis is the
+    # field readback actually validated when the operator began the work.
+    start_basis = ticket.get('start_basis') or {}
+    start_reading = start_basis.get('reading')
     material = {'tray':tray,**request.wire(),'mode':ticket['mode'],'well':ticket['well'],
-                'operator':completion['operator'],'predicted':ticket['reading']['depth'],
-                'observed':completion['observed'],'surface':ticket['surface'],'station':ticket['station']}
+                'operator':completion['operator'],
+                'predicted':ticket['reading']['depth'],
+                'observed':completion['observed'],
+                'surface':ticket['surface'],'station':ticket['station'],
+                'issued_revision':ticket['revision'],
+                'start_revision':start_basis.get('revision'),
+                'start_surface':start_basis.get('surface'),
+                'start_predicted':start_reading['depth'] if start_reading else None,
+                'start_reading':start_reading}
     return {'document':material,'digest':imprint(material),'acknowledgement':None}
 
 
