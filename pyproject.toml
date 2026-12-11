@@ -1,0 +1,10 @@
+[project]
+name = "spilldesk"
+version = "0.1.0"
+description = "Drainage profile and workshop handoff desk"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
